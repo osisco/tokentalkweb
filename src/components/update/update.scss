@@ -1,0 +1,115 @@
+@import "../../style.scss";
+
+.update {
+  @include themify($themes) {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    background-color: themed("bg");
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    z-index: 1000;
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      input[type="file"],
+      input[type="text"] {
+        padding: 10px;
+        font-size: 14px;
+        color: themed("textColor");
+        background-color: themed("bgSoft");
+        border: 1px solid transparent;
+        border-radius: 6px;
+        outline: none;
+        transition: border-color 0.3s ease;
+
+        &:focus {
+          border-color: #0077ff;
+        }
+      }
+
+      button {
+        padding: 10px 15px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #ffffff;
+        background-color: #0077ff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: #0056cc;
+        }
+      }
+    }
+
+    .close-button {
+      background: none;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: #888;
+      cursor: pointer;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+
+      &:hover {
+        color: #555;
+      }
+    }
+
+    // Media Queries for smaller screens
+    @media (max-width: 768px) {
+      padding: 15px;
+
+      form {
+        gap: 12px;
+
+        input[type="file"],
+        input[type="text"] {
+          font-size: 13px;
+          padding: 8px;
+        }
+
+        button {
+          font-size: 13px;
+          padding: 8px 12px;
+        }
+      }
+    }
+
+    @media (max-width: 480px) {
+      width: 95%;
+      padding: 10px;
+
+      form {
+        gap: 10px;
+
+        input[type="file"],
+        input[type="text"] {
+          font-size: 12px;
+          padding: 6px;
+        }
+
+        button {
+          font-size: 12px;
+          padding: 6px 10px;
+        }
+      }
+
+      .close-button {
+        font-size: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+@import "../../style.scss";
+
+.gift-modal {
+  @include themify($themes) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6); // Transparent background
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    .gift-container {
+      width: 90%;
+      max-width: 500px;
+      background-color: themed("bg");
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+      text-align: center;
+
+      h2 {
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+
+      .gift-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 10px;
+        margin-bottom: 20px;
+
+        .gift-item {
+          background-color: themed("bgSoft");
+          border: 2px solid transparent;
+          border-radius: 8px;
+          overflow: hidden;
+          cursor: pointer;
+          transition: all 0.3s ease;
+
+          img {
+            width: 100%;
+            height: auto;
+            display: block;
+          }
+
+          p {
+            font-size: 12px;
+            color: themed("textColor");
+            margin: 5px 0;
+          }
+
+          &.selected {
+            border-color: #0077ff;
+          }
+
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+      }
+
+      button {
+        padding: 10px 15px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #fff;
+        background-color: #0077ff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        margin: 5px;
+
+        &:hover {
+          background-color: #0056cc;
+        }
+
+        &.close-button {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: none;
+          color: #888;
+          font-size: 18px;
+          padding: 0;
+
+          &:hover {
+            color: #555;
+          }
+        }
+      }
+    }
+
+    // Media Queries for smaller screens
+    @media (max-width: 768px) {
+      .gift-container {
+        padding: 15px;
+
+        h2 {
+          font-size: 18px;
+        }
+
+        .gift-grid {
+          gap: 8px;
+
+          .gift-item {
+            img {
+              height: 60px; // Smaller gift images
+            }
+
+            p {
+              font-size: 10px; // Smaller labels
+            }
+          }
+        }
+
+        button {
+          font-size: 12px; // Smaller buttons
+          padding: 8px 12px;
+        }
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gift-container {
+        width: 95%;
+        padding: 10px;
+
+        h2 {
+          font-size: 16px;
+        }
+
+        .gift-grid {
+          grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+          gap: 6px;
+
+          .gift-item {
+            img {
+              height: 50px; // Even smaller gift images
+            }
+
+            p {
+              font-size: 9px; // Smaller labels
+            }
+          }
+        }
+
+        button {
+          font-size: 10px; // Even smaller buttons
+          padding: 6px 10px;
+        }
+      }
+    }
+  }
+}

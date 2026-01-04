@@ -15,8 +15,9 @@
 
     .left {
       flex: 1;
-      background: linear-gradient(rgba(39, 11, 96, 0.5), rgba(39, 11, 96, 0.5)),
-        url("https://images.pexels.com/photos/3228727/pexels-photo-3228727.jpeg?auto=compress&cs=tinysrgb&w=1600")
+      background:
+        linear-gradient(rgba(39, 11, 96, 0.5), rgba(39, 11, 96, 0.5)),
+        url("https://www.searchenginejournal.com/wp-content/uploads/2021/09/16-reasons-why-social-media-is-important-to-your-company-616d3200e6dc6-sej-1280x720.png")
           center;
       background-size: cover;
       padding: 50px;
@@ -29,14 +30,11 @@
         font-size: 100px;
         line-height: 100px;
       }
-      
-      p {
-      }
 
       span {
         font-size: 14px;
       }
-      
+
       button {
         width: 50%;
         padding: 10px;
@@ -57,20 +55,20 @@
       justify-content: center;
 
       h1 {
-      color: #555;
+        color: #555;
       }
-      
+
       form {
         display: flex;
         flex-direction: column;
         gap: 30px;
-        
+
         input {
-        border: none;
-        border-bottom: 1px solid lightgray;
-        padding: 20px 10px;
+          border: none;
+          border-bottom: 1px solid lightgray;
+          padding: 20px 10px;
         }
-        
+
         button {
           width: 50%;
           padding: 10px;
@@ -79,6 +77,102 @@
           color: white;
           font-weight: bold;
           cursor: pointer;
+        }
+      }
+    }
+  }
+
+  // Responsive Design
+  @media screen and (max-width: 1024px) {
+    .card {
+      width: 70%;
+
+      .left {
+        h1 {
+          font-size: 80px;
+          line-height: 90px;
+        }
+
+        button {
+          width: 60%;
+        }
+      }
+
+      .right {
+        padding: 30px;
+        gap: 30px;
+
+        form {
+          gap: 20px;
+
+          button {
+            width: 60%;
+          }
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .card {
+      width: 90%;
+      flex-direction: column;
+
+      .left {
+        padding: 30px;
+        h1 {
+          font-size: 50px;
+          line-height: 60px;
+        }
+
+        button {
+          width: 70%;
+        }
+      }
+
+      .right {
+        padding: 30px;
+        form {
+          gap: 15px;
+
+          button {
+            width: 70%;
+          }
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .card {
+      .left {
+        padding: 20px;
+        h1 {
+          font-size: 40px;
+          line-height: 50px;
+        }
+
+        span {
+          font-size: 12px;
+        }
+
+        button {
+          width: 80%;
+        }
+      }
+
+      .right {
+        padding: 20px;
+        form {
+          gap: 10px;
+
+          input {
+            padding: 15px 10px;
+          }
+
+          button {
+            width: 80%;
+          }
         }
       }
     }

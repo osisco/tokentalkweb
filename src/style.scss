@@ -1,22 +1,33 @@
 $themes: (
   light: (
-    textColor: #000,
-    bg: white,
-    logo: darkblue,
-    bgSoft: #f6f3f3,
-    textColorSoft: #555,
-    border: lightgray,
+    textColor: #1a1a1a,
+    // Darker text for better contrast
+    bg: #f0f4fc,
+    // Lighter blue background for a cleaner look
+    logo: #0077ff,
+    // Stronger blue for the logo
+    bgSoft: #d9e4f7,
+    // Light blue for soft background elements
+    textColorSoft: #4e6b94,
+    // Soft blue-grey text for secondary elements
+    border: #c3d8f5,
+    // Subtle blue borders for separation
   ),
   dark: (
-    textColor: whitesmoke,
-    bg: #222,
-    logo: white,
-    bgSoft: #333,
-    textColorSoft: lightgray,
-    border: #444,
+    textColor: #f1f1f1,
+    // Light text for dark mode
+    bg: #1a2b44,
+    // Deep blue-grey background
+    logo: #00aaff,
+    // Bright blue for logo in dark mode
+    bgSoft: #2f3f5f,
+    // Darker blue for secondary background elements
+    textColorSoft: #a5c3d1,
+    // Softer blue-grey for secondary text
+    border: #354353,
+    // Slightly darker blue border for separation
   ),
 );
-
 @mixin themify($themes) {
   @each $theme, $map in $themes {
     .theme-#{$theme} & {

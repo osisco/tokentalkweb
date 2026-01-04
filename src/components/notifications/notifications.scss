@@ -1,0 +1,44 @@
+@import "../../style.scss";
+
+.notifications {
+  @include themify($themes) {
+    display: flex;
+    flex-direction: column;
+    background-color: themed("bg");
+    color: themed("textColor");
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    max-width: 400px;
+    position: absolute;
+    right: 10px;
+    top: 50px;
+    border-radius: 8px;
+
+    .notification {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-bottom: 1px solid themed("bgSoft");
+
+      img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      &.unread {
+        background-color: themed("textColor");
+      }
+
+      &:hover {
+        background-color: themed("bg");
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+@import "../../style.scss";
+
+.bottombar {
+  @include themify($themes) {
+    display: none; // Hide by default
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    background-color: themed("bg");
+    color: themed("textColor");
+    border-top: 1px solid themed("border");
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 999;
+
+    @include mobile {
+      display: flex; // Show only on mobile
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    svg {
+      font-size: 24px; // Adjust icon size
+      cursor: pointer;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: scale(1.1); // Add hover effect
+      }
+    }
+  }
+}

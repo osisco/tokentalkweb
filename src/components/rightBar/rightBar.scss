@@ -9,10 +9,10 @@
     overflow: scroll;
     background-color: themed("bgSoft");
 
-    @include mobile{
+    @include mobile {
       display: none;
     }
-    @include tablet{
+    @include tablet {
       display: none;
     }
 
@@ -33,6 +33,11 @@
 
         span {
           color: gray;
+        }
+        button {
+          cursor: pointer;
+          border: none;
+          background-color: transparent;
         }
 
         .user {

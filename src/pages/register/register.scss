@@ -1,6 +1,6 @@
 .register {
   height: 100vh;
-  background-color: rgb(193, 190, 255);
+  background-color: #c9d8ff; // Soft blue background
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13,39 +13,45 @@
     border-radius: 10px;
     min-height: 600px;
     overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 
     .left {
       flex: 1;
-      background: linear-gradient(rgba(39, 11, 96, 0.5), rgba(39, 11, 96, 0.5)),
-        url("https://images.pexels.com/photos/4881619/pexels-photo-4881619.jpeg?auto=compress&cs=tinysrgb&w=1600")
+      background:
+        linear-gradient(rgba(39, 84, 160, 0.6), rgba(39, 84, 160, 0.6)),
+        url("https://www.searchenginejournal.com/wp-content/uploads/2021/09/16-reasons-why-social-media-is-important-to-your-company-616d3200e6dc6-sej-1280x720.png")
           center;
       background-size: cover;
       padding: 50px;
       display: flex;
       flex-direction: column;
-      gap: 30px;
+      gap: 20px;
       color: white;
 
       h1 {
-        font-size: 100px;
-        line-height: 100px;
-      }
-      
-      p {
+        font-size: 3rem;
+        line-height: 1.2;
       }
 
       span {
-        font-size: 14px;
+        font-size: 1rem;
+        opacity: 0.9;
       }
-      
+
       button {
-        width: 50%;
+        width: 60%;
         padding: 10px;
         border: none;
+        border-radius: 5px;
         background-color: white;
-        color: rebeccapurple;
+        color: #2754a0;
         font-weight: bold;
         cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #ddd;
+        }
       }
     }
 
@@ -54,32 +60,146 @@
       padding: 50px;
       display: flex;
       flex-direction: column;
-      gap: 50px;
+      gap: 30px;
       justify-content: center;
 
       h1 {
-      color: #555;
+        color: #333;
+        font-size: 2rem;
       }
-      
+
       form {
         display: flex;
         flex-direction: column;
-        gap: 30px;
-        
+        gap: 20px;
+
         input {
-        border: none;
-        border-bottom: 1px solid lightgray;
-        padding: 20px 10px;
+          border: none;
+          border-bottom: 1px solid lightgray;
+          padding: 15px 10px;
+          font-size: 1rem;
+          outline: none;
+
+          &:focus {
+            border-bottom: 1px solid #2754a0;
+          }
         }
-        
+
         button {
-          width: 50%;
+          width: 60%;
           padding: 10px;
           border: none;
-          background-color: #938eef;
+          border-radius: 5px;
+          background-color: #2754a0;
           color: white;
           font-weight: bold;
           cursor: pointer;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background-color: #1e4580;
+          }
+        }
+      }
+    }
+  }
+
+  // Responsive Design
+  @media screen and (max-width: 1024px) {
+    .card {
+      width: 70%;
+
+      .left {
+        padding: 30px;
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        button {
+          width: 70%;
+        }
+      }
+
+      .right {
+        padding: 30px;
+
+        form {
+          gap: 15px;
+
+          button {
+            width: 70%;
+          }
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .card {
+      width: 90%;
+      flex-direction: column-reverse;
+
+      .left {
+        padding: 20px;
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        button {
+          width: 80%;
+        }
+      }
+
+      .right {
+        padding: 20px;
+
+        form {
+          gap: 15px;
+
+          button {
+            width: 80%;
+          }
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .card {
+      flex-direction: column-reverse;
+
+      .left {
+        padding: 15px;
+
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        span {
+          font-size: 0.9rem;
+        }
+
+        button {
+          width: 90%;
+        }
+      }
+
+      .right {
+        padding: 15px;
+
+        form {
+          gap: 10px;
+
+          input {
+            padding: 10px;
+            font-size: 0.9rem;
+          }
+
+          button {
+            width: 90%;
+          }
         }
       }
     }

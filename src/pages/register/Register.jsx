@@ -1,30 +1,38 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./register.scss";
+import { AuthContext } from "../../context/authContext";
+import { useContext } from "react";
 
 const Register = () => {
+  const { register } = useContext(AuthContext); // Use the register function from AuthContext
+  const navigate = useNavigate();
+  
+  const handleRegister = async (e) => {
+    e.preventDefault();
+
+    try {
+      const registeredUser = await register(); // Wait for the register function to complete
+      if (registeredUser) {
+        navigate("/"); // Redirect to the main page after successful registration
+      }
+    } catch (err) {
+      console.error("Registration failed:", err);
+    }
+  };
+
+  
+
   return (
     <div className="register">
       <div className="card">
         <div className="left">
-          <h1>Lama Social.</h1>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero cum,
-            alias totam numquam ipsa exercitationem dignissimos, error nam,
-            consequatur.
-          </p>
-          <span>Do you have an account?</span>
-          <Link to="/login">
-          <button>Login</button>
-          </Link>
+          <h1>tokentalk</h1>
+          <p>A whole new experience</p>
         </div>
         <div className="right">
-          <h1>Register</h1>
+          <h1>Connect Wallet</h1>
           <form>
-            <input type="text" placeholder="Username" />
-            <input type="email" placeholder="Email" />
-            <input type="password" placeholder="Password" />
-            <input type="text" placeholder="Name" />
-            <button>Register</button>
+            <button onClick={handleRegister}>Connect (metamask)</button>
           </form>
         </div>
       </div>
